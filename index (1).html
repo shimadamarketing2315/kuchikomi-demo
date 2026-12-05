@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>れいわクリニック 口コミQRページ（デモ）</title>
+<style>
+:root{--bg:#eef5f0;--card:#fff;--ink:#222;--sub:#666;--green:#4f8a63;--star:#d9d9d9;--star-on:#f2b01e;--line:#dfe7e1;--field:#fafcfa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;-webkit-text-size-adjust:100%}
+.demo{max-width:420px;margin:0 auto;padding:10px 14px 0;font-size:12px;color:var(--sub);line-height:1.6}
+.demo b{color:var(--ink)}
+.phone{max-width:420px;margin:10px auto 0;background:var(--card);border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.08);overflow:hidden;min-height:520px}
+.scr{display:none;padding:24px 22px 30px}
+.scr.on{display:block}
+.tag{font-size:12px;color:var(--sub);text-align:center;margin:0 0 10px}
+h2{font-size:20px;text-align:center;margin:0 0 10px;font-weight:700}
+.q{font-size:16px;text-align:center;margin:0 0 12px}
+.stars{display:flex;justify-content:center;gap:6px;margin:6px 0 8px}
+.stars button{font-size:44px;line-height:1;background:none;border:0;color:var(--star);cursor:pointer;padding:4px;transition:transform .1s}
+.stars button.on{color:var(--star-on)}
+.stars button:active{transform:scale(1.15)}
+.hint{font-size:13px;color:var(--sub);text-align:center;line-height:1.7;margin:0}
+.step{display:none;margin-top:14px;animation:pop .18s ease-out}
+.step.show{display:block}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.go{display:block;margin:10px auto 0;padding:14px 22px;border:0;border-radius:28px;background:var(--green);color:#fff;font-size:17px;font-weight:700;width:100%;max-width:300px;cursor:pointer}
+.sel{font-size:13px;text-align:center;color:var(--sub);margin:8px 0 0}
+label.fl{display:block;font-size:14px;margin:0 0 6px}
+textarea{width:100%;min-height:96px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font-size:15px;font-family:inherit;resize:vertical}
+.fine{font-size:12px;color:var(--sub);line-height:1.7;margin:6px 0 0}
+.stub{text-align:center;padding-top:30px}
+.stub .big{font-size:18px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.stub p{font-size:13px;color:var(--sub);line-height:1.8}
+.back{display:block;margin:26px auto 0;padding:10px 24px;border:1px solid var(--line);border-radius:24px;background:none;color:var(--ink);font-size:14px;cursor:pointer}
+.ok{color:var(--green)}
+.log{max-width:420px;margin:12px auto 30px;padding:12px 14px;background:var(--card);border-radius:12px;font-size:12px;color:var(--sub)}
+.log b{display:block;color:var(--ink);font-size:13px;margin-bottom:6px}
+.log table{width:100%;border-collapse:collapse}
+.log th,.log td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}
+.log th{color:var(--sub);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="demo"><b>デモ版</b>：患者さまがQRを読み取ったあとの画面です。Googleへは実際には移動しません。記録は画面下に表示されるだけで、どこにも送られません。</div>
+
+<div class="phone">
+  <section class="scr on" id="scrA">
+    <p class="tag">ご感想アンケート（星1つで完了）</p>
+    <h2>本日はありがとうございました</h2>
+    <p class="q">今日の診療はいかがでしたか？</p>
+    <div class="stars" id="stars">
+      <button data-v="1">★</button><button data-v="2">★</button><button data-v="3">★</button><button data-v="4">★</button><button data-v="5">★</button>
+    </div>
+    <p class="hint">星だけでも結構です<br>受診を検討している方の参考になります</p>
+    <div class="step" id="stepHigh">
+      <button class="go" id="goHigh">で進む →</button>
+      <p class="sel">押すとGoogleの投稿画面に移動します</p>
+    </div>
+    <div class="step" id="stepLow">
+      <label class="fl" for="cmt">よろしければ、お気づきの点をお聞かせください（任意）</label>
+      <textarea id="cmt" placeholder="例：待ち時間、受付や医師の対応、説明の分かりやすさ など"></textarea>
+      <p class="fine">お名前の入力はありません。いただいた内容は院内の改善のみに使用します</p>
+      <button class="go" id="goLow">完了</button>
+    </div>
+  </section>
+
+  <section class="scr" id="scrG">
+    <div class="stub">
+      <p class="big ok">ここで実際はGoogleの投稿画面が開きます</p>
+      <p>デモのため移動しません。<br>本番ではGoogleマップの口コミ投稿画面に切り替わります。</p>
+      <button class="back" data-back>最初に戻る</button>
+    </div>
+  </section>
+
+  <section class="scr" id="scrThanks">
+    <div class="stub">
+      <p class="big">アンケートにご協力いただき、<br>ありがとうございました</p>
+      <p>いただいた内容は院内で共有し、<br>改善に努めます。</p>
+      <button class="back" data-back>最初に戻る</button>
+    </div>
+  </section>
+</div>
+
+<div class="log">
+  <b>記録される内容（デモ表示）＝ スプレッドシートに追記される1行</b>
+  <table>
+    <thead><tr><th>日時</th><th>院</th><th>★</th><th>経路</th><th>ご意見</th></tr></thead>
+    <tbody id="logBody"><tr><td colspan="5">まだ記録はありません。★を押して進むと、ここに1行追加されます</td></tr></tbody>
+  </table>
+</div>
+
+<script>
+(function(){
+  var val=0, L=['','非常に不満','不満','どちらでもない','満足','非常に満足'];
+  function $(s){return document.querySelector(s)} function $$(s){return document.querySelectorAll(s)}
+  function show(id){ $$('.scr').forEach(function(s){s.classList.remove('on')}); $(id).classList.add('on'); window.scrollTo(0,0); }
+  function paint(){ $$('#stars button').forEach(function(b){ b.classList.toggle('on', +b.dataset.v<=val); }); }
+  function home(){ val=0; paint(); $('#cmt').value=''; $('#stepHigh').classList.remove('show'); $('#stepLow').classList.remove('show'); show('#scrA'); }
+  function stamp(){ var d=new Date(),p=function(n){return String(n).padStart(2,'0')}; return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes()); }
+  function esc(s){ return s.replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]}); }
+  function log(star,route,cmt){
+    var tb=$('#logBody'); if(tb.querySelector('td[colspan]')) tb.innerHTML='';
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+stamp()+'</td><td>新南口</td><td>★'+star+'</td><td>'+route+'</td><td>'+(cmt?esc(cmt):'（なし）')+'</td>';
+    tb.insertBefore(tr, tb.firstChild);
+  }
+  $$('#stars button').forEach(function(b){ b.addEventListener('click',function(){
+    val=+b.dataset.v; paint();
+    var hi=val>=4;
+    $('#stepHigh').classList.toggle('show',hi); $('#stepLow').classList.toggle('show',!hi);
+    if(hi){ $('#goHigh').textContent='★'+val+'（'+L[val]+'）で進む →'; }
+  }); });
+  $('#goHigh').addEventListener('click',function(){ if(!val) return; log(val,'Googleへ',''); show('#scrG'); });
+  $('#goLow').addEventListener('click',function(){ if(!val) return; log(val,'お礼で終了',$('#cmt').value.trim()); show('#scrThanks'); });
+  $$('[data-back]').forEach(function(b){ b.addEventListener('click',home); });
+})();
+</script>
+</body>
+</html>
