@@ -53,16 +53,20 @@ textarea{width:100%;min-height:96px;padding:10px;border:1px solid var(--line);bo
       <button data-v="1">★</button><button data-v="2">★</button><button data-v="3">★</button><button data-v="4">★</button><button data-v="5">★</button>
     </div>
     <p class="hint">星だけでも結構です<br>受診を検討している方の参考になります</p>
-    <div class="step" id="stepHigh">
-      <button class="go" id="goHigh">で進む →</button>
-      <p class="sel">押すとGoogleの投稿画面に移動します</p>
+    <div class="step" id="stepGo">
+      <button class="go" id="goNext">で進む →</button>
+      <p class="sel">押すと次の画面に進みます</p>
     </div>
-    <div class="step" id="stepLow">
-      <label class="fl" for="cmt">よろしければ、お気づきの点をお聞かせください（任意）</label>
-      <textarea id="cmt" placeholder="例：待ち時間、受付や医師の対応、説明の分かりやすさ など"></textarea>
-      <p class="fine">お名前の入力はありません。いただいた内容は院内の改善のみに使用します</p>
-      <button class="go" id="goLow">完了</button>
-    </div>
+  </section>
+
+  <section class="scr" id="scrLow">
+    <p class="tag">ご感想アンケート</p>
+    <h2>ご回答ありがとうございます</h2>
+    <p class="q" id="lowStars"></p>
+    <label class="fl" for="cmt">よろしければ、お気づきの点をお聞かせください（任意）</label>
+    <textarea id="cmt" placeholder="例：待ち時間、受付や医師の対応、説明の分かりやすさ など"></textarea>
+    <p class="fine">お名前の入力はありません。いただいた内容は院内の改善のみに使用します</p>
+    <button class="go" id="goLow">完了</button>
   </section>
 
   <section class="scr" id="scrG">
@@ -96,7 +100,7 @@ textarea{width:100%;min-height:96px;padding:10px;border:1px solid var(--line);bo
   function $(s){return document.querySelector(s)} function $$(s){return document.querySelectorAll(s)}
   function show(id){ $$('.scr').forEach(function(s){s.classList.remove('on')}); $(id).classList.add('on'); window.scrollTo(0,0); }
   function paint(){ $$('#stars button').forEach(function(b){ b.classList.toggle('on', +b.dataset.v<=val); }); }
-  function home(){ val=0; paint(); $('#cmt').value=''; $('#stepHigh').classList.remove('show'); $('#stepLow').classList.remove('show'); show('#scrA'); }
+  function home(){ val=0; paint(); $('#cmt').value=''; $('#stepGo').classList.remove('show'); show('#scrA'); }
   function stamp(){ var d=new Date(),p=function(n){return String(n).padStart(2,'0')}; return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes()); }
   function esc(s){ return s.replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]}); }
   function log(star,route,cmt){
@@ -107,12 +111,15 @@ textarea{width:100%;min-height:96px;padding:10px;border:1px solid var(--line);bo
   }
   $$('#stars button').forEach(function(b){ b.addEventListener('click',function(){
     val=+b.dataset.v; paint();
-    var hi=val>=4;
-    $('#stepHigh').classList.toggle('show',hi); $('#stepLow').classList.toggle('show',!hi);
-    if(hi){ $('#goHigh').textContent='★'+val+'（'+L[val]+'）で進む →'; }
+    $('#stepGo').classList.add('show');
+    $('#goNext').textContent='★'+val+'（'+L[val]+'）で進む →';
   }); });
-  $('#goHigh').addEventListener('click',function(){ if(!val) return; log(val,'Googleへ',''); show('#scrG'); });
-  $('#goLow').addEventListener('click',function(){ if(!val) return; log(val,'お礼で終了',$('#cmt').value.trim()); show('#scrThanks'); });
+  $('#goNext').addEventListener('click',function(){
+    if(!val) return;
+    if(val>=4){ log(val,'Googleへ',''); show('#scrG'); }
+    else { $('#lowStars').textContent='★'+val+'（'+L[val]+'）'; show('#scrLow'); }
+  });
+  $('#goLow').addEventListener('click',function(){ log(val,'お礼で終了',$('#cmt').value.trim()); show('#scrThanks'); });
   $$('[data-back]').forEach(function(b){ b.addEventListener('click',home); });
 })();
 </script>
