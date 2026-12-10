@@ -36,6 +36,26 @@
   table{width:calc(100% - 20px);margin:0 10px 30px;border-collapse:collapse;background:#fff;font-size:12px;}
   th,td{border:1px solid #ddd;padding:6px;text-align:center;} th{background:#eaf1ee;}
   .rech{font-size:13px;font-weight:bold;margin:0 10px 6px;color:#213a36;}
+  /* 今使っているアンケート画面と同じ見た目 */
+  #sv{max-width:480px;margin:0 auto;padding:20px 16px 30px;color:#1f2d27;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;line-height:1.6;background:#f4f6f4;}
+  .s-clinic{font-size:13px;color:#5c6b64;text-align:center;margin:4px 0 12px}
+  .s-card{background:#fff;border-radius:16px;padding:28px 20px;box-shadow:0 1px 4px rgba(0,0,0,.08);text-align:center}
+  .s-thanks{font-size:15px;color:#5c6b64;margin:0 0 6px}
+  .s-h1{font-size:21px;margin:0 0 18px;line-height:1.4}
+  .s-stars{display:flex;justify-content:center;gap:4px;margin:0 0 8px}
+  .s-star{appearance:none;-webkit-appearance:none;border:0;background:none;padding:4px;font-size:46px;line-height:1;color:#d3d8d5;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .s-star.on{color:#f5a623}
+  .s-hint{font-size:14px;font-weight:700;margin:6px 0 2px}
+  .s-sub{font-size:12px;color:#7a8781;margin:0}
+  .s-next{display:none;margin-top:22px} .s-next.show{display:block}
+  .s-btn{display:block;width:100%;border:0;border-radius:999px;background:#2f7d62;color:#fff;font-size:17px;font-weight:700;padding:16px 12px;cursor:pointer;font-family:inherit}
+  .s-note{font-size:12px;color:#7a8781;margin:8px 0 0}
+  .s-rated{font-size:18px;font-weight:700;color:#f5a623;margin:0 0 14px}
+  .s-label{display:block;font-size:15px;text-align:left;margin:0 0 8px}
+  .s-ta{width:100%;box-sizing:border-box;min-height:130px;border:1px solid #c9d1cc;border-radius:10px;padding:12px;font-size:16px;font-family:inherit;resize:vertical}
+  .s-privacy{font-size:12px;color:#7a8781;text-align:left;margin:8px 0 18px}
+  .s-back{background:none;border:0;color:#5c6b64;font-size:13px;text-decoration:underline;margin-top:14px;cursor:pointer;font-family:inherit}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -65,38 +85,40 @@
 </div>
 </div>
 
-<!-- アンケート：星 -->
-<div class="sv" id="s1">
-  <div class="lbl">ご感想アンケート（星1つで完了）</div>
-  <h2>前回はご来院いただきありがとうございました</h2>
-  <h3>ご満足いただけましたでしょうか</h3>
-  <div class="stars" id="stars"></div>
-  <div class="sub">星だけでも結構です<br>受診を検討している方の参考になります</div>
-  <button class="cbtn go" id="go" onclick="next()"></button>
-  <div class="sub">押すと次の画面に進みます</div>
-  <button class="back" onclick="reset()">予約完了画面に戻る</button>
-</div>
-
-<!-- ★4〜5 -->
-<div class="sv" id="s2">
-  <h2>ご回答ありがとうございます</h2>
-  <p class="sub">ここで実際は、受診された院の<br>Googleの投稿画面が開きます</p>
-  <div class="demo-note" id="g-note"></div>
-  <button class="back" onclick="reset()">最初に戻る</button>
-</div>
-
-<!-- ★1〜3 -->
-<div class="sv" id="s3">
-  <div class="lbl">ご感想アンケート</div>
-  <h2>ご回答ありがとうございます</h2>
-  <p class="sub">よろしければ、お気づきの点をお聞かせください（任意）<br>お名前の入力はいりません。院内の改善のみに使います。</p>
-  <textarea id="cm"></textarea>
-  <button class="cbtn" style="margin:14px auto 0" onclick="done()">完了</button>
-</div>
-<div class="sv" id="s4">
-  <h2>アンケートにご協力いただき、ありがとうございました</h2>
-  <p class="sub">いただいた内容は院内で共有し、改善に努めます。</p>
-  <button class="back" onclick="reset()">最初に戻る</button>
+<!-- アンケート（今使っている画面と同じ作り） -->
+<div id="sv" hidden>
+  <p class="s-clinic" id="clinicName"></p>
+  <section class="s-card" id="step1">
+    <p class="s-thanks">ご来院いただきありがとうございました</p>
+    <h1 class="s-h1">ご満足いただけましたでしょうか</h1>
+    <div class="s-stars">
+      <button type="button" class="s-star" data-v="1">★</button><button type="button" class="s-star" data-v="2">★</button><button type="button" class="s-star" data-v="3">★</button><button type="button" class="s-star" data-v="4">★</button><button type="button" class="s-star" data-v="5">★</button>
+    </div>
+    <p class="s-hint">星だけでも結構です</p>
+    <p class="s-sub">受診を検討している方の参考になります</p>
+    <div class="s-next" id="next">
+      <button type="button" class="s-btn" id="go"></button>
+      <p class="s-note" id="goNote">押すと次の画面に進みます</p>
+    </div>
+  </section>
+  <section class="s-card" id="step2" hidden>
+    <p class="s-thanks">ご回答ありがとうございます</p>
+    <p class="s-rated" id="rated"></p>
+    <label class="s-label" for="comment">よろしければ、お気づきの点をお聞かせください（任意）</label>
+    <textarea class="s-ta" id="comment" maxlength="1000" placeholder="例：待ち時間、受付や医師の対応 など"></textarea>
+    <p class="s-privacy">お名前の入力はありません。院内の改善のみに使用します</p>
+    <button type="button" class="s-btn" id="done">完了</button>
+    <button type="button" class="s-back" id="back">★を選び直す</button>
+  </section>
+  <section class="s-card" id="step3" hidden>
+    <h1 class="s-h1">アンケートにご協力いただき、<br>ありがとうございました</h1>
+    <p class="s-sub">このままページを閉じてください</p>
+  </section>
+  <section class="s-card" id="stepG" hidden>
+    <p class="s-thanks">ご回答ありがとうございます</p>
+    <div class="demo-note" id="g-note"></div>
+  </section>
+  <p style="text-align:center"><button type="button" class="s-back" id="toKanryo">（デモ）予約完了画面に戻る</button></p>
 </div>
 
 <p class="rech">記録される内容（デモ表示）＝ スプレッドシートに追記される1行</p>
@@ -105,19 +127,29 @@
 </div>
 
 <script>
-var clinic='',star=0,first=true;
-var names={'新南口':'新宿新南口院','渋谷':'渋谷院'};
-var labels=['','不満','やや不満','ふつう','満足','とても満足'];
-function show(id){['kanryo','s1','s2','s3','s4'].forEach(function(x){document.getElementById(x).style.display=(x===id?'block':'none');});window.scrollTo(0,0);}
-function openSv(c){clinic=c;star=0;draw();document.getElementById('go').style.display='none';show('s1');}
-function draw(){var h='';for(var i=1;i<=5;i++)h+='<span class="'+(i<=star?'on':'')+'" onclick="pick('+i+')">★</span>';document.getElementById('stars').innerHTML=h;}
-function pick(n){star=n;draw();var g=document.getElementById('go');g.textContent='★'+n+'（'+labels[n]+'）で進む →';g.style.display='flex';}
-function next(){if(star>=4){log('Google','');document.getElementById('g-note').textContent='デモのため移動しません。本番では'+names[clinic]+'のGoogleマップの口コミ投稿画面に切り替わります。';show('s2');}else{show('s3');}}
-function done(){log('お礼で終了',document.getElementById('cm').value);document.getElementById('cm').value='';show('s4');}
-function log(dest,cm){var tb=document.getElementById('log');if(first){tb.innerHTML='';first=false;}
- var d=new Date(),t=(d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2);
- var tr=document.createElement('tr');[t,clinic,star,dest,'webyoyaku（予約完了画面）',cm].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td);});tb.insertBefore(tr,tb.firstChild);}
-function reset(){show('kanryo');}
+(function(){
+  var LABEL={5:'非常に満足',4:'満足',3:'ふつう',2:'不満',1:'非常に不満'};
+  var NAMES={'新南口':'新宿新南口れいわクリニック','渋谷':'渋谷センター街れいわクリニック'};
+  var clinic='',star=0,first=true;
+  var $=function(id){return document.getElementById(id);};
+  var steps=['step1','step2','step3','stepG'];
+  function only(id){steps.forEach(function(x){$(x).hidden=(x!==id);});window.scrollTo(0,0);}
+  window.openSv=function(c){clinic=c;star=0;paint();$('next').classList.remove('show');$('comment').value='';
+    $('clinicName').textContent=NAMES[c];$('kanryo').hidden=true;$('sv').hidden=false;only('step1');};
+  function paint(){var bs=document.querySelectorAll('.s-star');for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',Number(bs[i].getAttribute('data-v'))<=star);}
+    if(!star)return;$('go').textContent='★'+star+'（'+LABEL[star]+'）で進む →';
+    $('goNote').textContent=star>=4?'受診されたクリニックのGoogleの投稿画面に移動します':'押すと次の画面に進みます';$('next').classList.add('show');}
+  var bs=document.querySelectorAll('.s-star');for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){star=Number(this.getAttribute('data-v'));paint();});}
+  function log(dest,cm){var tb=$('log');if(first){tb.innerHTML='';first=false;}
+    var d=new Date(),t=(d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2);
+    var tr=document.createElement('tr');[t,clinic,star,dest,'webyoyaku（予約完了画面）',cm||''].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td);});tb.insertBefore(tr,tb.firstChild);}
+  $('go').addEventListener('click',function(){if(!star)return;
+    if(star>=4){log('Google');$('g-note').textContent='デモのため移動しません。本番では'+NAMES[clinic]+'のGoogleマップの口コミ投稿画面に切り替わります。';only('stepG');}
+    else{log('ご意見の画面');$('rated').textContent='★'+star+'（'+LABEL[star]+'）';only('step2');}});
+  $('back').addEventListener('click',function(){only('step1');});
+  $('done').addEventListener('click',function(){log('お礼で終了',$('comment').value.trim());only('step3');});
+  $('toKanryo').addEventListener('click',function(){$('sv').hidden=true;$('kanryo').hidden=false;window.scrollTo(0,0);});
+})();
 </script>
 </body>
 </html>
