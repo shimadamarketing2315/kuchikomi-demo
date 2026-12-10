@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>れいわクリニック 再診の予約完了画面（デモ）</title>
+<style>
+  body{margin:0;background:#f4f4f4;font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif;color:#333;}
+  .demo{background:#213a36;color:#fff;font-size:13px;line-height:1.7;padding:10px 14px;}
+  .demo b{color:#f2d59a;}
+  .wrap{max-width:600px;margin:0 auto;}
+  .band{background:tan;height:60px;}
+  .card{background:#fff;border-radius:10px;margin:-40px 10px 24px;padding:20px 18px 28px;}
+  .hr{height:5px;background:tan;border-radius:3px;margin:30px 0 18px;}
+  .done{color:#d40000;text-align:center;font-size:22px;margin:0 0 18px;}
+  .addr{font-size:13px;font-weight:bold;color:#445;margin:0 0 18px;}
+  .yoyaku{border:1px solid #e5e5e5;padding:18px 24px;margin:0 0 18px;line-height:1.6;}
+  .yoyaku small{font-size:12px;} .yoyaku div{font-size:17px;}
+  .oshirase{background:tan;color:#fff;text-align:center;font-weight:bold;font-size:15px;padding:2px 0;}
+  .oshirase-txt{font-size:15px;padding:8px 0;border-bottom:2px solid #ddd;margin-bottom:24px;}
+  .oshirase-txt span{color:#d40000;}
+  .kibou{display:block;text-align:center;background:tan;color:#fff;font-weight:bold;border-radius:30px;padding:14px 0;margin:0 0 26px;}
+  .cbtn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;min-height:54px;padding:12px 18px;border-radius:8px;border:0;color:#fff;font-size:16px;font-weight:700;background:linear-gradient(to bottom,#cbb084,#b39567);box-shadow:0 3px 0 #a88b5e,0 4px 10px rgba(0,0,0,.08);cursor:pointer;font-family:inherit;}
+  /* survey */
+  .sv{display:none;background:#fff;border-radius:10px;margin:16px 10px 24px;padding:26px 20px;text-align:center;}
+  .lbl{font-size:12px;color:#8a7a5c;margin-bottom:6px;}
+  .sv h2{font-size:20px;margin:0 0 6px;} .sv h3{font-size:16px;font-weight:normal;margin:0 0 14px;}
+  .stars{font-size:40px;letter-spacing:6px;color:#ccc;cursor:pointer;user-select:none;}
+  .stars span.on{color:#f2b01e;}
+  .sub{font-size:13px;color:#666;line-height:1.7;margin:8px 0 14px;}
+  .go{display:none;margin:0 auto;}
+  textarea{width:100%;box-sizing:border-box;height:90px;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;}
+  .back{background:#fff;color:#8a7a5c;border:1px solid #cbb084;border-radius:8px;padding:10px 18px;font-size:14px;cursor:pointer;margin-top:12px;font-family:inherit;}
+  .demo-note{background:#f5f7f5;border:1px dashed #2e7d62;color:#2e7d62;font-size:13px;padding:10px;border-radius:6px;margin:12px 0;line-height:1.6;}
+  table{width:calc(100% - 20px);margin:0 10px 30px;border-collapse:collapse;background:#fff;font-size:12px;}
+  th,td{border:1px solid #ddd;padding:6px;text-align:center;} th{background:#eaf1ee;}
+  .rech{font-size:13px;font-weight:bold;margin:0 10px 6px;color:#213a36;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="demo"><b>デモ版</b>：再診の方が予約を完了したあとの画面です。実際の予約はされません。Googleへは実際には移動しません。記録は画面下に表示されるだけで、どこにも送られません。</div>
+
+<!-- 予約完了画面 -->
+<div id="kanryo">
+<div class="band"></div>
+<div class="card">
+  <div class="hr"></div>
+  <p class="done">予約完了しました。</p>
+  <p class="addr">東京都新宿区新宿4丁目1−4新宿南口ビル 3階・8階・9階</p>
+  <div class="yoyaku"><small>予約内容</small><div>〇〇 〇〇 様</div><div>2026年12月12日 (土)</div><div>16:30</div><div>皮膚科</div></div>
+  <div class="oshirase">★お知らせ設定★</div>
+  <div class="oshirase-txt"><span>1日前の13時頃</span>にメールでお知らせすることができます。</div>
+  <div class="kibou">希望する</div>
+  <section style="box-sizing:border-box;background-color:#fbf2e3;border:1px solid #e6d5b8;border-radius:10px;padding:26px 20px 28px;text-align:center;">
+    <h2 style="margin:0 0 10px;font-size:18px;font-weight:700;color:#2f2a24;">前回のご来院について</h2>
+    <p style="margin:0 0 22px;font-size:15px;line-height:1.7;color:#3f3a34;">よろしければ、1分ほどで<br>ご感想をお聞かせください。</p>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+      <button class="cbtn" onclick="openSv('新南口')">新宿新南口院を受診された方</button>
+      <button class="cbtn" onclick="openSv('渋谷')">渋谷院を受診された方</button>
+    </div>
+  </section>
+  <div class="demo-note">ここが今回追加する案内です。予約内容とお知らせ設定の下に表示します。</div>
+</div>
+</div>
+
+<!-- アンケート：星 -->
+<div class="sv" id="s1">
+  <div class="lbl">ご感想アンケート（星1つで完了）</div>
+  <h2>前回はご来院いただきありがとうございました</h2>
+  <h3>ご満足いただけましたでしょうか</h3>
+  <div class="stars" id="stars"></div>
+  <div class="sub">星だけでも結構です<br>受診を検討している方の参考になります</div>
+  <button class="cbtn go" id="go" onclick="next()"></button>
+  <div class="sub">押すと次の画面に進みます</div>
+  <button class="back" onclick="reset()">予約完了画面に戻る</button>
+</div>
+
+<!-- ★4〜5 -->
+<div class="sv" id="s2">
+  <h2>ご回答ありがとうございます</h2>
+  <p class="sub">ここで実際は、受診された院の<br>Googleの投稿画面が開きます</p>
+  <div class="demo-note" id="g-note"></div>
+  <button class="back" onclick="reset()">最初に戻る</button>
+</div>
+
+<!-- ★1〜3 -->
+<div class="sv" id="s3">
+  <div class="lbl">ご感想アンケート</div>
+  <h2>ご回答ありがとうございます</h2>
+  <p class="sub">よろしければ、お気づきの点をお聞かせください（任意）<br>お名前の入力はいりません。院内の改善のみに使います。</p>
+  <textarea id="cm"></textarea>
+  <button class="cbtn" style="margin:14px auto 0" onclick="done()">完了</button>
+</div>
+<div class="sv" id="s4">
+  <h2>アンケートにご協力いただき、ありがとうございました</h2>
+  <p class="sub">いただいた内容は院内で共有し、改善に努めます。</p>
+  <button class="back" onclick="reset()">最初に戻る</button>
+</div>
+
+<p class="rech">記録される内容（デモ表示）＝ スプレッドシートに追記される1行</p>
+<table><thead><tr><th>日時</th><th>院</th><th>★</th><th>進んだ先</th><th>経路</th><th>ご意見</th></tr></thead>
+<tbody id="log"><tr><td colspan="6">まだ記録はありません。院を選んで★を押して進むと、ここに1行追加されます</td></tr></tbody></table>
+</div>
+
+<script>
+var clinic='',star=0,first=true;
+var names={'新南口':'新宿新南口院','渋谷':'渋谷院'};
+var labels=['','不満','やや不満','ふつう','満足','とても満足'];
+function show(id){['kanryo','s1','s2','s3','s4'].forEach(function(x){document.getElementById(x).style.display=(x===id?'block':'none');});window.scrollTo(0,0);}
+function openSv(c){clinic=c;star=0;draw();document.getElementById('go').style.display='none';show('s1');}
+function draw(){var h='';for(var i=1;i<=5;i++)h+='<span class="'+(i<=star?'on':'')+'" onclick="pick('+i+')">★</span>';document.getElementById('stars').innerHTML=h;}
+function pick(n){star=n;draw();var g=document.getElementById('go');g.textContent='★'+n+'（'+labels[n]+'）で進む →';g.style.display='flex';}
+function next(){if(star>=4){log('Google','');document.getElementById('g-note').textContent='デモのため移動しません。本番では'+names[clinic]+'のGoogleマップの口コミ投稿画面に切り替わります。';show('s2');}else{show('s3');}}
+function done(){log('お礼で終了',document.getElementById('cm').value);document.getElementById('cm').value='';show('s4');}
+function log(dest,cm){var tb=document.getElementById('log');if(first){tb.innerHTML='';first=false;}
+ var d=new Date(),t=(d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2);
+ var tr=document.createElement('tr');[t,clinic,star,dest,'webyoyaku（予約完了画面）',cm].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td);});tb.insertBefore(tr,tb.firstChild);}
+function reset(){show('kanryo');}
+</script>
+</body>
+</html>
